@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kisaan Product Store - Design by Yash Yadav</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f5f5f5;
+    }
+    header {
+      background: #2e7d32;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    .container {
+      width: 90%;
+      margin: 20px auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .product {
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: 0.3s;
+    }
+    .product:hover {
+      transform: scale(1.05);
+    }
+    .product img {
+      width: 100%;
+      height: 160px;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+    .product h3 {
+      margin: 10px 0;
+      font-size: 18px;
+      color: #2e7d32;
+    }
+    .product p {
+      margin: 5px 0;
+      color: #555;
+    }
+    button {
+      background: #2e7d32;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      cursor: pointer;
+      border-radius: 5px;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+    button:hover {
+      background: #1b5e20;
+    }
+    #cartPage {
+      display: none;
+      padding: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
+    table, th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: center;
+    }
+    th {
+      background: #2e7d32;
+      color: white;
+    }
+    .checkout {
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    Kisaan Product Store - Design by Yash Yadav
+  </header>
+
+  <!-- Product List -->
+  <div id="productPage" class="container">
+    <div class="product">
+      <img src="https://via.placeholder.com/200" alt="Fertilizer">
+      <h3>Urea Fertilizer</h3>
+      <p>Price: ₹500</p>
+      <button onclick="addToCart('Urea Fertilizer', 500)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="https://via.placeholder.com/200" alt="Seeds">
+      <h3>Wheat Seeds</h3>
+      <p>Price: ₹1200</p>
+      <button onclick="addToCart('Wheat Seeds', 1200)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="https://via.placeholder.com/200" alt="Pesticide">
+      <h3>Pesticide</h3>
+      <p>Price: ₹800</p>
+      <button onclick="addToCart('Pesticide', 800)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="https://via.placeholder.com/200" alt="Tractor Oil">
+      <h3>Tractor Engine Oil</h3>
+      <p>Price: ₹1500</p>
+      <button onclick="addToCart('Tractor Engine Oil', 1500)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="https://via.placeholder.com/200" alt="Paddy Seeds">
+      <h3>Paddy Seeds</h3>
+      <p>Price: ₹950</p>
+      <button onclick="addToCart('Paddy Seeds', 950)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="https://via.placeholder.com/200" alt="Spray Pump">
+      <h3>Spray Pump</h3>
+      <p>Price: ₹2000</p>
+      <button onclick="addToCart('Spray Pump', 2000)">Add to Cart</button>
+    </div>
+  </div>
+
+  <!-- Cart Page -->
+  <div id="cartPage">
+    <h2>Your Cart</h2>
+    <table id="cartTable">
+      <tr>
+        <th>Product</th>
+        <th>Price</th>
+      </tr>
+    </table>
+    <div class="checkout">
+      <h3 id="totalPrice">Total: ₹0</h3>
+      <button onclick="checkout()">Proceed to Checkout</button>
+      <button onclick="goBack()">Back to Products</button>
+    </div>
+  </div>
+
+  <script>
+    let cart = [];
+    function addToCart(product, price) {
+      cart.push({ product, price });
+      alert(product + " added to cart!");
+      showCart();
+    }
+    function showCart() {
+      document.getElementById("productPage").style.display = "none";
+      document.getElementById("cartPage").style.display = "block";
+      let table = document.getElementById("cartTable");
+      table.innerHTML = "<tr><th>Product</th><th>Price</th></tr>";
+      let total = 0;
+      cart.forEach(item => {
+        let row = `<tr><td>${item.product}</td><td>₹${item.price}</td></tr>`;
+        table.innerHTML += row;
+        total += item.price;
+      });
+      document.getElementById("totalPrice").innerText = "Total: ₹" + total;
+    }
+    function goBack() {
+      document.getElementById("cartPage").style.display = "none";
+      document.getElementById("productPage").style.display = "grid";
+    }
+    function checkout() {
+      alert("Your order has been placed successfully!");
+      cart = [];
+      goBack();
+    }
+  </script>
+</body>
+</html>
